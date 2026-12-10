@@ -1,7 +1,20 @@
-const app = require('./src/app');
+require("dotenv").config();
 
-const PORT = 3001;
+const mongoose = require("mongoose");
+const app = require("./src/app");
 
-app.listen(PORT, () => {
-    console.log(`Servidor en http://localhost:${PORT}`);
+const PORT = Number(process.env.PORT || 3001);
+
+async function start() {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("Conectado a MongoDB");
+
+    app.listen(PORT, () => {
+        console.log(`Servidor en http://localhost:${PORT}`);
+    });
+}
+
+start().catch(error => {
+    console.error("Error al iniciar el servidor:", error);
+    process.exit(1);
 });
